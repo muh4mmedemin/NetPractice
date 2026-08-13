@@ -29,6 +29,75 @@ When you run it, it starts a website in the background where you can access and 
 
 ## Resources
 
+# 🌐 Networking Notes
+ 
+## 🔥 Firewall
+ 
+Firewalls can sometimes be just software, and sometimes software + a dedicated device.
+ 
+Based on my experience in the field, I'd rank Fortinet as number one in this area. Firewalls like this — software or hardware — filter traffic going from the local network to the internet, and from the internet to the local network.
+ 
+The filters and rules are set by IT staff. For example, I once set up a filter system that automatically rejected every connection coming from the following countries:
+ 
+```
+Afghanistan
+Kuwait
+Russia
+India
+```
+ 
+Traffic from those IP addresses could only be established with my explicit approval.
+ 
+Automatic filters like this keep uninformed users safe, and they also protect company data.
+ 
+## 🧱 Basic Network Devices
+ 
+A simple network must consist of the following devices:
+ 
+```
+AP (Access Point)
+Router
+Modem
+```
+ 
+Nowadays a single device can handle all three roles, but that wasn't always the case.
+ 
+Coming to today, these devices I mentioned are usually enough for a home network — in fact, a modem alone is often enough now, since it can handle all three roles by itself.
+ 
+In companies, the situation is different: the three basic devices are still required, and on top of that, switches and firewall devices come into play.
+ 
+## 🔀 Switch
+ 
+First of all, there are smart (managed) and dumb (unmanaged) switches. As the name suggests, managed switches run internal software that provides a management interface. Through this management interface you can control things like opening/closing specific ports, which IP is sending/receiving data to/from which port, the switch's current load, and so on. Their price is considerably higher than unmanaged switches. An unmanaged switch, as the name implies, is a plug-and-play device whose only purpose is to exchange data between its ports.
+ 
+In short, a managed switch can do everything an unmanaged switch does, but an unmanaged switch cannot do what a managed switch does.
+ 
+Switches are also divided into layers. Briefly:
+ 
+### 🟦 Layer 2
+These switches work in a very simple way — they route traffic between ports at the hardware level, using the MAC addresses of the connected devices. In software, they maintain a MAC address table and route based on that. These are usually the unmanaged, plug-and-play switches, because since routing is done via MAC address, they don't support most internet routing policies.
+ 
+### 🟩 Layer 3
+These switches are similar to Layer 2, but differ in one key way: they maintain both a MAC table and an IP table for devices, meaning they can route traffic based on both IP and MAC address. This is useful because, being part of the broader network, they support most internet routing policies and can route between IPs — not quite like a router, but you get the idea. Aside from that, these devices can also be either managed or unmanaged, though they are usually managed.
+ 
+### 🟨 Layer 4
+These switches are referred to in the industry as "layer 4–7" switches or "multi-layer" switches. Switches at this layer are known for their QoS feature — QoS, in short, optimizes network traffic by prioritizing it. Devices at this layer also provide more management tools and data, log connected devices from start to finish, and have better routing mechanisms. They analyze more effectively what needs to be routed where.
+ 
+### 🟥 Layer 7
+These can forward incoming HTTP requests directly to the server or wherever they need to go, with a routing mechanism smarter than all the other layers. They offer features like deep packet inspection. However, they are very expensive.
+ 
+> Overall, in my estimation, for everyday use or mid-sized companies, Layer 4 at most is what you'll need. You won't have much need for Layer 7.
+ 
+## 🔢 TCP/IP Addressing
+ 
+An IP address is basically like the ID number of a device on the network it's connected to. It's independent of the MAC address. An IP address looks something like this — for example:
+ 
+```
+192.168.1.0
+10.0.0.10
+```
+ 
+Routers distribute these IP addresses. Each device requests an IP number for itself, and the router assigns one IP address to each device. IP addresses are split into two parts: the network ID and the host ID (I'll explain this in detail in the subnet section).
 The main resources I used while working on this project were:
 
 - Cisco training materials published for **CCNA**
