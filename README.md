@@ -96,6 +96,30 @@ An IP address is basically like the ID number of a device on the network it's co
 192.168.1.0
 10.0.0.10
 ```
+
+# IP Addressing Notes
+ 
+IP addresses are divided into two types: **public** and **private** IP addresses. In short, the public address is the IP address through which you send data to the internet — that is, the IP address of your modem's leg facing the outside network. The private IP is the IP address that your modem assigns to devices on the local network.
+ 
+## Subnet Masks
+ 
+A subnet mask allows you to segment IP addresses and open up more room in the local network for additional devices. For example, it can look like `255.255.255.0` or `255.0.0.0`. The distinction here is this: wherever there is a `255`, that subnet has locked up 255 IP addresses, but the parts that are `0` can obtain IP addresses for 255 devices.
+ 
+For example, let's say we have a local network running on `192.168.1.0` with a subnet of `255.255.255.0`. Now, this network's IP range is between `192.168.1.1` and `192.168.1.255`.
+ 
+If you set the subnet to `255.255.0.0`, it can obtain IP addresses between `192.168.0.1` and `192.168.255.255`. Logically, the total number of devices that can obtain an IP is 65,536, and the calculation is as follows:
+ 
+```
+255.255.0.0
+11111111.11111111.00000000.00000000
+```
+ 
+Each `255` is actually one byte. It consists of 8 bits, and every bit that is `1` is closed — closed off for devices to use as an IP. That's why we look at the bits that are `0`, and in total that gives 2 to the power of 16, which equals 65,536.
+ 
+## Default Gateways
+ 
+The default gateway is the IP address of the device through which a device will send its data traffic to the outside internet. Usually, the default gateway is the router. This device also sends the IP address to the device.
+ 
  
 Routers distribute these IP addresses. Each device requests an IP number for itself, and the router assigns one IP address to each device. IP addresses are split into two parts: the network ID and the host ID (I'll explain this in detail in the subnet section).
 The main resources I used while working on this project were:
