@@ -85,6 +85,38 @@ Coming to today, these devices I mentioned are usually enough for a home network
 
 In companies, the situation is different: the three basic devices are still required, and on top of that, switches and firewall devices come into play.
 
+#### 📡 Router
+
+A router is a network device that connects different networks together and forwards data packets between them. Its most common job is connecting your local network (LAN) to the internet (WAN).
+
+##### What it does
+
+- **Routing:** It looks at the destination IP address of each packet and decides which way (which interface or next hop) to send it, using a **routing table**.
+- **Default gateway:** For the devices in a local network, the router is usually the default gateway. Any traffic that is not for the local network is sent to the router.
+- **Separating networks:** Each router interface belongs to a different network (subnet). Because of this, a router also limits broadcast traffic: broadcasts do not pass through a router.
+- **NAT (Network Address Translation):** It translates private IP addresses used inside the local network into the single public IP address used on the internet, and translates the replies back.
+- **DHCP:** Many routers also hand out IP addresses automatically to devices on the network.
+- **Basic security:** Routers can filter traffic with simple rules (ACLs) and often include a basic firewall.
+
+##### Router vs. Switch
+
+| | Switch | Router |
+|---|---|---|
+| Works with | MAC addresses (Layer 2) | IP addresses (Layer 3) |
+| Connects | Devices inside the same network | Different networks together |
+| Broadcasts | Forwards them inside the network | Blocks them between networks |
+
+> Layer 3 switches can do some routing, but a real router is still needed to connect to other networks such as the internet.
+
+##### Routing table
+
+A routing table is a list of rules. Each rule says "to reach this network, send the packet to this next hop through this interface". It is filled in two ways:
+
+- **Static routing:** An administrator writes the routes manually. Simple, but it does not adapt to changes.
+- **Dynamic routing:** Routers share information with each other using protocols such as RIP, OSPF or BGP, and update their tables automatically.
+
+If no specific route matches, the packet follows the **default route** (`0.0.0.0/0`), usually towards the internet.
+
 #### 🔀 Switch
 
 First of all, there are smart (managed) and dumb (unmanaged) switches. As the name suggests, managed switches run internal software that provides a management interface. Through this management interface you can control things like opening/closing specific ports, which IP is sending/receiving data to/from which port, the switch's current load, and so on. Their price is considerably higher than unmanaged switches. An unmanaged switch, as the name implies, is a plug-and-play device whose only purpose is to exchange data between its ports.
