@@ -29,6 +29,20 @@ When you run it, it starts a website in the background where you can access and 
 
 ## Resources
 
+- [Network Devices: Hub, Repeater, Bridge, Switch, Router, Gateways – GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/network-devices-hub-repeater-bridge-switch-router-gateways/)
+- [What is a Network Switch and How Does it Work? – GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/what-is-a-network-switch-and-how-does-it-work/)
+- [Open Systems Interconnection (OSI) Model – GeeksforGeeks](http://geeksforgeeks.org/computer-networks/open-systems-interconnection-model-osi/)
+- [Layer 2, Layer 3, and Layer 4 Switches – Black Box](https://www.blackbox.com/insights/blackbox-explains/inner/detail/networking/connectivity/layer-2-layer-3-and-layer-4-switches)
+
+## AI Usage
+
+I used only one AI tool in this project: **Claude** (Anthropic). I used it for two tasks:
+
+- **README formatting:** I used Claude to structure and format the README, including this Resources section and the AI usage statement.
+- **Summarizing long articles:** Instead of reading some of the long articles listed above in full, I asked Claude to summarize them, then used those summaries to understand the main points of the topics (network devices, the OSI model, and Layer 2/3/4 switches).
+
+Claude was not used for any other part of the project.
+
 # 🌐 Networking Notes
  
 ## 🔥 Firewall
