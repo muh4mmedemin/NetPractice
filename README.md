@@ -29,125 +29,114 @@ When you run it, it starts a website in the background where you can access and 
 
 ## Resources
 
+- Cisco training materials published for **CCNA** (they cover this project's topics and more advanced content)
+- [Introduction to Subnetting – GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/introduction-to-subnetting/)
 - [Network Devices: Hub, Repeater, Bridge, Switch, Router, Gateways – GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/network-devices-hub-repeater-bridge-switch-router-gateways/)
 - [What is a Network Switch and How Does it Work? – GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/what-is-a-network-switch-and-how-does-it-work/)
 - [Open Systems Interconnection (OSI) Model – GeeksforGeeks](http://geeksforgeeks.org/computer-networks/open-systems-interconnection-model-osi/)
 - [Layer 2, Layer 3, and Layer 4 Switches – Black Box](https://www.blackbox.com/insights/blackbox-explains/inner/detail/networking/connectivity/layer-2-layer-3-and-layer-4-switches)
 
-## AI Usage
+### AI Usage
 
-I used only one AI tool in this project: **Claude** (Anthropic). I used it for two tasks:
+I used only one AI tool in this project: **Claude** (Anthropic). I used it for three tasks:
 
 - **README formatting:** I used Claude to structure and format the README, including this Resources section and the AI usage statement.
-- **Summarizing long articles:** Instead of reading some of the long articles listed above in full, I asked Claude to summarize them, then used those summaries to understand the main points of the topics (network devices, the OSI model, and Layer 2/3/4 switches).
+- **Summarizing long materials:** Instead of reading some of the long articles and the Cisco CCNA training documents in full, I asked Claude to summarize them to save time, then used those summaries to understand the main points (network devices, the OSI model, subnetting, and Layer 2/3/4 switches).
+- **Getting unstuck:** I asked Claude for help when I got stuck on exercises.
 
 Claude was not used for any other part of the project.
 
-# 🌐 Networking Notes
- 
-## 🔥 Firewall
- 
+### 🌐 Networking Notes
+
+This repository contains my solved configurations and study notes for NetPractice.
+
+#### 🔥 Firewall
+
 Firewalls can sometimes be just software, and sometimes software + a dedicated device.
- 
+
 Based on my experience in the field, I'd rank Fortinet as number one in this area. Firewalls like this — software or hardware — filter traffic going from the local network to the internet, and from the internet to the local network.
- 
+
 The filters and rules are set by IT staff. For example, I once set up a filter system that automatically rejected every connection coming from the following countries:
- 
-```
+
+​```
 Afghanistan
 Kuwait
 Russia
 India
-```
- 
+​```
+
 Traffic from those IP addresses could only be established with my explicit approval.
- 
+
 Automatic filters like this keep uninformed users safe, and they also protect company data.
- 
-## 🧱 Basic Network Devices
- 
+
+#### 🧱 Basic Network Devices
+
 A simple network must consist of the following devices:
- 
-```
+
+​```
 AP (Access Point)
 Router
 Modem
-```
- 
+​```
+
 Nowadays a single device can handle all three roles, but that wasn't always the case.
- 
+
 Coming to today, these devices I mentioned are usually enough for a home network — in fact, a modem alone is often enough now, since it can handle all three roles by itself.
- 
+
 In companies, the situation is different: the three basic devices are still required, and on top of that, switches and firewall devices come into play.
- 
-## 🔀 Switch
- 
+
+#### 🔀 Switch
+
 First of all, there are smart (managed) and dumb (unmanaged) switches. As the name suggests, managed switches run internal software that provides a management interface. Through this management interface you can control things like opening/closing specific ports, which IP is sending/receiving data to/from which port, the switch's current load, and so on. Their price is considerably higher than unmanaged switches. An unmanaged switch, as the name implies, is a plug-and-play device whose only purpose is to exchange data between its ports.
- 
+
 In short, a managed switch can do everything an unmanaged switch does, but an unmanaged switch cannot do what a managed switch does.
- 
+
 Switches are also divided into layers. Briefly:
- 
-### 🟦 Layer 2
+
+##### 🟦 Layer 2
 These switches work in a very simple way — they route traffic between ports at the hardware level, using the MAC addresses of the connected devices. In software, they maintain a MAC address table and route based on that. These are usually the unmanaged, plug-and-play switches, because since routing is done via MAC address, they don't support most internet routing policies.
- 
-### 🟩 Layer 3
+
+##### 🟩 Layer 3
 These switches are similar to Layer 2, but differ in one key way: they maintain both a MAC table and an IP table for devices, meaning they can route traffic based on both IP and MAC address. This is useful because, being part of the broader network, they support most internet routing policies and can route between IPs — not quite like a router, but you get the idea. Aside from that, these devices can also be either managed or unmanaged, though they are usually managed.
- 
-### 🟨 Layer 4
+
+##### 🟨 Layer 4
 These switches are referred to in the industry as "layer 4–7" switches or "multi-layer" switches. Switches at this layer are known for their QoS feature — QoS, in short, optimizes network traffic by prioritizing it. Devices at this layer also provide more management tools and data, log connected devices from start to finish, and have better routing mechanisms. They analyze more effectively what needs to be routed where.
- 
-### 🟥 Layer 7
+
+##### 🟥 Layer 7
 These can forward incoming HTTP requests directly to the server or wherever they need to go, with a routing mechanism smarter than all the other layers. They offer features like deep packet inspection. However, they are very expensive.
- 
+
 > Overall, in my estimation, for everyday use or mid-sized companies, Layer 4 at most is what you'll need. You won't have much need for Layer 7.
- 
-## 🔢 TCP/IP Addressing
- 
+
+#### 🔢 TCP/IP Addressing
+
 An IP address is basically like the ID number of a device on the network it's connected to. It's independent of the MAC address. An IP address looks something like this — for example:
- 
-```
+
+​```
 192.168.1.0
 10.0.0.10
-```
+​```
 
-# IP Addressing Notes
- 
+#### IP Addressing Notes
+
 IP addresses are divided into two types: **public** and **private** IP addresses. In short, the public address is the IP address through which you send data to the internet — that is, the IP address of your modem's leg facing the outside network. The private IP is the IP address that your modem assigns to devices on the local network.
- 
-## Subnet Masks
- 
+
+##### Subnet Masks
+
 A subnet mask allows you to segment IP addresses and open up more room in the local network for additional devices. For example, it can look like `255.255.255.0` or `255.0.0.0`. The distinction here is this: wherever there is a `255`, that subnet has locked up 255 IP addresses, but the parts that are `0` can obtain IP addresses for 255 devices.
- 
+
 For example, let's say we have a local network running on `192.168.1.0` with a subnet of `255.255.255.0`. Now, this network's IP range is between `192.168.1.1` and `192.168.1.255`.
- 
+
 If you set the subnet to `255.255.0.0`, it can obtain IP addresses between `192.168.0.1` and `192.168.255.255`. Logically, the total number of devices that can obtain an IP is 65,536, and the calculation is as follows:
- 
-```
+
+​```
 255.255.0.0
 11111111.11111111.00000000.00000000
-```
- 
+​```
+
 Each `255` is actually one byte. It consists of 8 bits, and every bit that is `1` is closed — closed off for devices to use as an IP. That's why we look at the bits that are `0`, and in total that gives 2 to the power of 16, which equals 65,536.
- 
-## Default Gateways
- 
+
+##### Default Gateways
+
 The default gateway is the IP address of the device through which a device will send its data traffic to the outside internet. Usually, the default gateway is the router. This device also sends the IP address to the device.
- 
- 
+
 Routers distribute these IP addresses. Each device requests an IP number for itself, and the router assigns one IP address to each device. IP addresses are split into two parts: the network ID and the host ID (I'll explain this in detail in the subnet section).
-The main resources I used while working on this project were:
-
-- Cisco training materials published for **CCNA**
-- GeeksforGeeks subnetting article:  
-  https://www.geeksforgeeks.org/computer-networks/introduction-to-subnetting/
-
-The Cisco materials I mentioned include this project’s topics and even more advanced content.
-
-I also used AI mostly to summarize those training documents directly instead of reading everything in full, to save time.
-
-Additionally, I used AI for help when I got stuck.
-
-## Notes
-
-This repository contains my solved configurations and study notes for NetPractice.
