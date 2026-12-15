@@ -172,3 +172,21 @@ Each `255` is actually one byte. It consists of 8 bits, and every bit that is `1
 The default gateway is the IP address of the device through which a device will send its data traffic to the outside internet. Usually, the default gateway is the router. This device also sends the IP address to the device.
 
 Routers distribute these IP addresses. Each device requests an IP number for itself, and the router assigns one IP address to each device. IP addresses are split into two parts: the network ID and the host ID (I'll explain this in detail in the subnet section).
+
+#### 🧅 OSI Model
+
+The OSI (Open Systems Interconnection) model splits network communication into 7 layers. Each layer has its own job and only talks to the layer directly above and below it. Data goes down the layers on the sender (encapsulation) and up the layers on the receiver (decapsulation).
+
+| # | Layer | Mnemonic | Data unit | Main job | Examples |
+|---|---|---|---|---|---|
+| 7 | Application | **A**ll | Data | Network services for user applications | HTTP, DNS, SMTP |
+| 6 | Presentation | **P**eople | Data | Data format, encryption, compression | TLS/SSL, JPEG |
+| 5 | Session | **S**eem | Data | Opens, manages and closes sessions | NetBIOS, RPC |
+| 4 | Transport | **T**o | Segment | End-to-end delivery, ports, reliability | TCP, UDP |
+| 3 | Network | **N**eed | Packet | IP addressing and routing between networks | IP, Router |
+| 2 | Data Link | **D**ata | Frame | Delivery inside a network using MAC addresses | Ethernet, Switch |
+| 1 | Physical | **P**rocessing | Bits | Sends raw bits over cables or signals | Cables, Hub |
+
+> Memory trick (7 to 1): **A**ll **P**eople **S**eem **T**o **N**eed **D**ata **P**rocessing.
+
+Layer 3 is the most important one for NetPractice (IP addresses, subnets, gateways). It also explains the Layer 2/3/4 switch terms above: a Layer 2 switch uses MAC addresses, a Layer 3 switch also uses IPs, and a Layer 4 switch can also use ports.
