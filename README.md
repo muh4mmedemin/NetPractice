@@ -16,16 +16,82 @@ It also helps learners understand:
 
 ## Instructions
 
-The `.json` files in this Git repository are configuration files for solved exercises.  
-If you place them in the correct location inside NetPractice, you can view the completed configurations.
+### Overview
 
-To run and examine the project:
+```
+ ┌──────────────┐   download   ┌─────────────────┐   run    ┌──────────────────┐
+ │  42 intra    │ ───────────▶ │ net_practice    │ ───────▶ │ local web server │
+ │ project page │              │ .1.9.tgz        │          │ (in background)  │
+ └──────────────┘              └─────────────────┘          └────────┬─────────┘
+                                                                     │ open in browser
+                                                                     ▼
+ ┌──────────────┐   Load config   ┌──────────────────────────────────────────┐
+ │ my .json     │ ──────────────▶ │  NetPractice website (exercises 1 - 10)  │
+ │ files (repo) │ ◀────────────── │  edit IPs / masks / routes, then check   │
+ └──────────────┘   Get my config └──────────────────────────────────────────┘
+```
 
-1. Go to the project page on **intra**.
+### 1. Get and run NetPractice
+
+1. Go to the NetPractice project page on **intra**.
 2. Download `net_practice.1.9.tgz`.
-3. Run it.
+3. Extract it into its own folder:
 
-When you run it, it starts a website in the background where you can access and view all exercises.
+   ```bash
+   mkdir netpractice && tar -xzf net_practice.1.9.tgz -C netpractice
+   cd netpractice
+   ```
+
+4. Start it with the launch script in the extracted folder:
+
+   ```bash
+   ./run.sh
+   ```
+
+5. The script starts a small web server in the background. Open the address it prints in your browser, for example `http://localhost:8000`.
+6. You will see the list of exercises. Choose one to open its network diagram.
+
+### 2. Solving an exercise
+
+On each exercise page you fill in the empty fields (IP addresses, subnet masks, routing table entries) of the devices (clients, switches, routers, internet). Then use the check button to see if all machines can communicate as required.
+
+### 3. Exporting (saving) a configuration
+
+After you solve an exercise:
+
+1. Click **"Get my config"**.
+2. A `.json` file is downloaded. It contains every value you entered for that exercise.
+3. Put it in this repository, one file per exercise (`exercise_1.json`, `exercise_2.json`, ...), and commit it:
+
+   ```bash
+   mv ~/Downloads/config.json ./exercise_1.json
+   git add exercise_1.json
+   git commit -m "Add solved config for exercise 1"
+   ```
+
+### 4. Importing (loading) a configuration
+
+To view one of the solved exercises from this repository:
+
+1. Open the matching exercise in the NetPractice website (for example exercise 1).
+2. Click **"Load my config"**.
+3. Select `exercise_1.json` from this repository.
+4. The fields are filled in automatically. You can then check the result or edit it.
+
+> The `.json` file must be loaded into the exercise it was exported from. A file from exercise 3 will not work in exercise 5, because the network layout is different.
+
+```
+ export:  website ──▶ exercise_N.json ──▶ git repo
+ import:  git repo ──▶ exercise_N.json ──▶ website (same exercise N)
+```
+
+### 5. Stopping
+
+When you are done, stop the background server:
+
+```bash
+pkill -f net_practice
+```
 
 ## Resources
 
